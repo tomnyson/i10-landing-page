@@ -5,8 +5,8 @@ import { StructuredData } from '@/components/structured-data'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Bán Hyundai Grand i10 2020 Chỉ 310 Triệu - Rẻ Nhất TP.HCM | Cam Kết ODO Thật',
-  description: 'Hyundai Grand i10 2020 màu vàng cát chỉ 310 triệu, ODO 28k km thật 100%. Bảo hành 12 tháng, sang tên trong ngày. Liên hệ ngay: 0349.728.472',
+  title: 'Bán Hyundai Grand i10 2020 Chỉ 270 Triệu - Rẻ Nhất TP.HCM | Cam Kết ODO Thật',
+  description: 'Hyundai Grand i10 2020 màu vàng cát chỉ 270 triệu, ODO 28k km thật 100%. Bảo hành 12 tháng, sang tên trong ngày. Liên hệ ngay: 0349.728.472',
   keywords: 'hyundai grand i10 2020, xe cũ giá rẻ, oto cũ tphcm, xe hyundai cũ, grand i10 cũ, mua bán xe cũ, xe hơi cũ giá rẻ',
   authors: [{ name: 'Hyundai Grand i10 Sales' }],
   creator: 'Hyundai Grand i10 Sales',
@@ -20,8 +20,8 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'vi_VN',
     url: '/',
-    title: 'Bán Hyundai Grand i10 2020 Chỉ 310 Triệu - Rẻ Nhất TP.HCM',
-    description: 'Hyundai Grand i10 2020 màu vàng cát chỉ 310 triệu, ODO 28k km thật 100%. Bảo hành 12 tháng, sang tên trong ngày.',
+    title: 'Bán Hyundai Grand i10 2020 Chỉ 270 Triệu - Rẻ Nhất TP.HCM',
+    description: 'Hyundai Grand i10 2020 màu vàng cát chỉ 270 triệu, ODO 28k km thật 100%. Bảo hành 12 tháng, sang tên trong ngày.',
     siteName: 'Hyundai Grand i10 Sales',
     images: [
       {
@@ -34,8 +34,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Bán Hyundai Grand i10 2020 Chỉ 310 Triệu - Rẻ Nhất TP.HCM',
-    description: 'Hyundai Grand i10 2020 màu vàng cát chỉ 310 triệu, ODO 28k km thật 100%. Bảo hành 12 tháng, sang tên trong ngày.',
+    title: 'Bán Hyundai Grand i10 2020 Chỉ 270 Triệu - Rẻ Nhất TP.HCM',
+    description: 'Hyundai Grand i10 2020 màu vàng cát chỉ 270 triệu, ODO 28k km thật 100%. Bảo hành 12 tháng, sang tên trong ngày.',
     images: ['/2020-hyundai-grand-i10-sand-yellow-front.png'],
   },
   category: 'Automotive',

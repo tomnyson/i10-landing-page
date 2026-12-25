@@ -18,7 +18,7 @@ export function StructuredData() {
     "vehicleCondition": "UsedVehicleCondition",
     "offers": {
       "@type": "Offer",
-      "price": 310000000,
+      "price": 270000000,
       "priceCurrency": "VND",
       "availability": "InStock",
       "seller": {
@@ -41,7 +41,7 @@ export function StructuredData() {
       "/2020-hyundai-grand-i10-sand-yellow-side.png",
       "/2020-hyundai-grand-i10-sand-yellow-rear-view.png"
     ],
-    "description": "Hyundai Grand i10 2020 màu vàng cát, ODO 28.000km thật 100%, bảo hành 12 tháng, giá chỉ 310 triệu - rẻ nhất thị trường."
+    "description": "Hyundai Grand i10 2020 màu vàng cát, ODO 28.000km thật 100%, bảo hành 12 tháng, giá chỉ 270 triệu - rẻ nhất thị trường."
   }
 
   const businessSchema = {

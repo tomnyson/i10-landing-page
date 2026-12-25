@@ -72,7 +72,7 @@ export function UrgencySection() {
                 <div className="flex items-center justify-center mb-4">
                   <Clock className="h-6 w-6 text-red-600 mr-2" />
                   <h3 className="text-xl font-bold text-gray-800">
-                    Ưu Đãi Giá 310 Triệu Kết Thúc Sau:
+                    Ưu Đãi Giá 270 Triệu Kết Thúc Sau:
                   </h3>
                 </div>
                 
@@ -100,7 +100,7 @@ export function UrgencySection() {
                   className="bg-red-600 hover:bg-red-700 text-white pulse-animation"
                 >
                   <Zap className="h-5 w-5 mr-2" />
-                  Đặt Cọc Ngay - Giữ Giá 310 Triệu
+                  Đặt Cọc Ngay - Giữ Giá 270 Triệu
                 </Button>
               </div>
             </CardContent>

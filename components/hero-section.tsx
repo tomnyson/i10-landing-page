@@ -23,16 +23,16 @@ export function HeroSection() {
 
         <h1 className="text-4xl md:text-6xl font-bold mb-6 text-foreground">
           Hyundai Grand i10 2020
-          <span className="block text-primary">Chỉ 310 Triệu - Rẻ Nhất Thị Trường</span>
+          <span className="block text-primary">Chỉ 270 Triệu - Rẻ Nhất Thị Trường</span>
         </h1>
 
         <div className="mb-6">
           <div className="flex items-center justify-center gap-4 mb-4">
             <span className="text-2xl md:text-3xl text-muted-foreground line-through">320 triệu</span>
-            <span className="text-4xl md:text-5xl font-bold text-destructive">310 triệu</span>
+            <span className="text-4xl md:text-5xl font-bold text-destructive">270 triệu</span>
           </div>
           <Badge variant="destructive" className="text-lg px-6 py-2 animate-pulse">
-            🔥 TIẾT KIỆM 10 TRIỆU - CÒN 3 NGÀY!
+            🔥 TIẾT KIỆM 50 TRIỆU - CÒN 3 NGÀY!
           </Badge>
         </div>
 
