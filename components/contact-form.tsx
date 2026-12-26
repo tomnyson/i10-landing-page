@@ -1,203 +1,136 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { useState } from "react"
+import type { ChangeEvent, FormEvent } from "react"
+import { Phone, Send } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { Phone, Mail, MapPin } from "lucide-react"
-import { useState } from "react"
+import { CAR, CONTACT } from "@/lib/car-data"
+import { cn } from "@/lib/utils"
+
+interface FormValues {
+  name: string
+  phone: string
+  email: string
+  message: string
+}
+
+interface SubmitStatus {
+  kind: "idle" | "sending" | "success" | "error"
+  text: string
+}
+
+const EMPTY_FORM: FormValues = { name: "", phone: "", email: "", message: "" }
+const IDLE: SubmitStatus = { kind: "idle", text: "" }
+const FIELD_CLASS = "mt-2 h-12 rounded-xl bg-background/60 px-4"
 
 export function ContactForm() {
-  const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    email: '',
-    message: ''
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitMessage, setSubmitMessage] = useState('');
+  const [values, setValues] = useState<FormValues>(EMPTY_FORM)
+  const [status, setStatus] = useState<SubmitStatus>(IDLE)
+  const isSending = status.kind === "sending"
 
+  const handleChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = event.target
+    setValues(prev => ({ ...prev, [name]: value }))
+  }
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    if (!formData.name || !formData.phone) {
-      setSubmitMessage('Vui lòng điền đầy đủ thông tin bắt buộc!');
-      return;
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (!values.name.trim() || !values.phone.trim()) {
+      setStatus({ kind: "error", text: "Vui lòng nhập họ tên và số điện thoại." })
+      return
     }
 
-    setIsSubmitting(true);
-    setSubmitMessage('Đang gửi...');
-
+    setStatus({ kind: "sending", text: "Đang gửi…" })
     try {
-      console.log('Sending data:', formData);
-      
-      // Gửi qua API route để tránh CORS
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      });
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      })
+      if (!response.ok) throw new Error(`HTTP ${response.status}`)
 
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+      const result: { success?: boolean; message?: string } = await response.json()
+      if (!result.success) {
+        setStatus({ kind: "error", text: result.message ?? "Chưa gửi được. Vui lòng thử lại." })
+        return
       }
-
-      const result = await response.json();
-      console.log('API Response:', result);
-      
-      if (result.success) {
-        setSubmitMessage('✅ Đã gửi thông tin thành công! Chúng tôi sẽ liên hệ với bạn sớm.');
-        setFormData({ name: '', phone: '', email: '', message: '' });
-      } else {
-        setSubmitMessage(`❌ ${result.message}`);
-      }
-
-    } catch (error) {
-      console.error('Error:', error);
-      setSubmitMessage('❌ Có lỗi xảy ra. Vui lòng thử lại sau.');
-    } finally {
-      setIsSubmitting(false);
+      setStatus({ kind: "success", text: "Đã gửi. Chủ xe sẽ liên hệ với bạn sớm." })
+      setValues(EMPTY_FORM)
+    } catch (error: unknown) {
+      console.error("Contact form submit failed", error)
+      setStatus({
+        kind: "error",
+        text: `Chưa gửi được. Vui lòng thử lại hoặc gọi ${CONTACT.phoneDisplay}.`,
+      })
     }
-  };
+  }
+
   return (
-    <section className="py-16 bg-card">
-      <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-card-foreground">Liên Hệ Ngay Hôm Nay</h2>
-            <p className="text-xl text-muted-foreground">Đừng bỏ lỡ cơ hội sở hữu chiếc xe tuyệt vời này</p>
+    <section id="contact" className="section">
+      <div className="wrap">
+        <div className="grid gap-10 rounded-[2rem] border bg-[radial-gradient(90%_120%_at_0%_0%,rgb(37_99_235/0.32),transparent_65%),#0b1330] p-6 sm:p-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <p className="eyebrow">Đặt lịch xem xe</p>
+            <h2 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-balance md:text-[2.75rem]">
+              Để lại số, chủ xe gọi lại cho bạn
+            </h2>
+            <p className="mt-4 max-w-md text-muted-foreground">
+              {CAR.name}, giá {CAR.priceLabel}. Phản hồi trong 30 phút. Cần nhanh hơn thì gọi
+              hoặc nhắn Zalo.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href={CONTACT.telHref} className="btn btn-ghost">
+                <Phone className="size-4" />
+                {CONTACT.phoneDisplay}
+              </a>
+              <a href={CONTACT.zaloHref} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+                Chat Zalo
+              </a>
+            </div>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* Contact Info */}
-            <Card className="bg-background border-border">
-              <CardHeader>
-                <CardTitle className="text-2xl text-foreground">Thông Tin Liên Hệ</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="flex items-center space-x-4">
-                  <div className="bg-primary/10 p-3 rounded-lg">
-                    <Phone className="h-6 w-6 text-primary" />
-                  </div>
-                  <div>
-                    <p className="font-semibold text-foreground">Điện thoại</p>
-                    <p className="text-muted-foreground">0349.728.472 (Zalo)</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center space-x-4">
-                  <div className="bg-primary/10 p-3 rounded-lg">
-                    <Mail className="h-6 w-6 text-primary" />
-                  </div>
-                  <div>
-                    <p className="font-semibold text-foreground">Email</p>
-                    <p className="text-muted-foreground">tabletkindfire@gmail.com</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center space-x-4">
-                  <div className="bg-primary/10 p-3 rounded-lg">
-                    <MapPin className="h-6 w-6 text-primary" />
-                  </div>
-                  <div>
-                    <p className="font-semibold text-foreground">Địa chỉ</p>
-                    <p className="text-muted-foreground">Xem xe tại 11 Lương Thế Vinh, Phường Buôn Ma Thuộc</p>
-                  </div>
-                </div>
-
-                <div className="mt-8 p-4 bg-primary/5 rounded-lg border border-primary/20">
-                  <p className="text-primary font-semibold text-center">🎯 Cam kết phản hồi trong 30 phút!</p>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Contact Form */}
-            <Card className="bg-background border-border">
-              <CardHeader>
-                <CardTitle className="text-2xl text-foreground">Đăng Ký Xem Xe</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div>
-                    <Input 
-                      name="name"
-                      value={formData.name}
-                      onChange={handleInputChange}
-                      placeholder="Họ và tên *" 
-                      className="bg-input border-border" 
-                      required 
-                    />
-                  </div>
-
-                  <div>
-                    <Input 
-                      type="tel" 
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleInputChange}
-                      placeholder="Số điện thoại *" 
-                      className="bg-input border-border" 
-                      required 
-                    />
-                  </div>
-
-                  <div>
-                    <Input 
-                      type="email" 
-                      name="email"
-                      value={formData.email}
-                      onChange={handleInputChange}
-                      placeholder="Email" 
-                      className="bg-input border-border" 
-                    />
-                  </div>
-
-                  <div>
-                    <Textarea
-                      name="message"
-                      value={formData.message}
-                      onChange={handleInputChange}
-                      placeholder="Tin nhắn (thời gian thuận tiện để xem xe, câu hỏi...)"
-                      className="bg-input border-border min-h-[100px]"
-                    />
-                  </div>
-
-                  <Button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-lg py-3"
-                  >
-                    {isSubmitting ? 'ĐANG GỬI...' : 'GỬI THÔNG TIN LIÊN HỆ'}
-                  </Button>
-
-                  {submitMessage && (
-                    <div className={`text-center p-3 rounded-lg ${
-                      submitMessage.includes('✅') 
-                        ? 'bg-green-100 text-green-800 border border-green-200' 
-                        : 'bg-red-100 text-red-800 border border-red-200'
-                    }`}>
-                      {submitMessage}
-                    </div>
-                  )}
-
-                  <p className="text-sm text-muted-foreground text-center">
-                    * Thông tin của bạn sẽ được bảo mật tuyệt đối
-                  </p>
-                </form>
-              </CardContent>
-            </Card>
-          </div>
+          <form onSubmit={handleSubmit} className="space-y-5 text-sm font-semibold">
+            <div className="grid gap-5 sm:grid-cols-2">
+              <label className="block">
+                Họ và tên *
+                <Input name="name" autoComplete="name" required value={values.name} onChange={handleChange} className={FIELD_CLASS} />
+              </label>
+              <label className="block">
+                Số điện thoại *
+                <Input name="phone" type="tel" autoComplete="tel" required value={values.phone} onChange={handleChange} className={FIELD_CLASS} />
+              </label>
+            </div>
+            <label className="block">
+              Email
+              <Input name="email" type="email" autoComplete="email" value={values.email} onChange={handleChange} className={FIELD_CLASS} />
+            </label>
+            <label className="block">
+              Lời nhắn
+              <Textarea
+                name="message"
+                value={values.message}
+                onChange={handleChange}
+                placeholder="Ví dụ: chiều thứ 7 tôi qua xem xe được không?"
+                className={cn(FIELD_CLASS, "h-auto min-h-28 py-3")}
+              />
+            </label>
+            <button type="submit" disabled={isSending} className="btn btn-primary w-full">
+              <Send className="size-4" />
+              {isSending ? "Đang gửi…" : "Gửi thông tin"}
+            </button>
+            <p
+              role="status"
+              className={cn(
+                "min-h-5 text-center font-medium",
+                status.kind === "success" && "text-[#4ade80]",
+                status.kind === "error" && "text-destructive",
+                status.kind === "sending" && "text-muted-foreground"
+              )}
+            >
+              {status.text}
+            </p>
+          </form>
         </div>
       </div>
     </section>
