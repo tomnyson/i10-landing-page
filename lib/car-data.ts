@@ -1,7 +1,7 @@
 import type { FaqItem, CarPhoto, SpecItem } from "@/lib/car-types"
 
 /** Single source of truth for contact details: every CTA and schema reads from here. */
-const PHONE = "0349728472"
+const PHONE = "0349528472"
 
 export const CONTACT = {
   phone: PHONE,

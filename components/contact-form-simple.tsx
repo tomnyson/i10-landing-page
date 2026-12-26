@@ -33,7 +33,7 @@ export function ContactFormSimple() {
                   </div>
                   <div>
                     <p className="font-semibold text-foreground">Điện thoại</p>
-                    <p className="text-muted-foreground">0349.728.472 (Zalo)</p>
+                    <p className="text-muted-foreground">0349.528.472 (Zalo)</p>
                   </div>
                 </div>
 
