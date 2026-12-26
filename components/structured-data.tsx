@@ -39,7 +39,7 @@ export function StructuredData() {
     "image": ["phiatruoc", "hongxe", "phiasau"].map(
       id => `${SITE_URL}/car/${id}-lg.webp`
     ),
-    "description": "Hyundai Grand i10 2020 màu vàng cát, ODO 60.000 km thật 100%, bảo hành 12 tháng, giá chỉ 270 triệu - rẻ nhất thị trường."
+    "description": `Hyundai Grand i10 2020 màu vàng cát, ODO ${CAR.odometerLabel} thật 100%, bảo hành 12 tháng, giá chỉ 270 triệu - rẻ nhất thị trường.`
   }
 
   const businessSchema = {

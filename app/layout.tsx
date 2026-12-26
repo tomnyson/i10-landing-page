@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Be_Vietnam_Pro } from 'next/font/google'
 import { StructuredData } from '@/components/structured-data'
-import { CONTACT } from '@/lib/car-data'
+import { CAR, CONTACT } from '@/lib/car-data'
 import './globals.css'
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -12,7 +12,7 @@ const beVietnamPro = Be_Vietnam_Pro({
 
 export const metadata: Metadata = {
   title: 'Bán Hyundai Grand i10 2020 Chỉ 270 Triệu - Rẻ Nhất TP.HCM | Cam Kết ODO Thật',
-  description: 'Hyundai Grand i10 2020 màu vàng cát chỉ 270 triệu, ODO 60.000 km thật 100%. Bảo hành 12 tháng, sang tên trong ngày. Liên hệ ngay: ' + CONTACT.phoneDisplay,
+  description: 'Hyundai Grand i10 2020 màu vàng cát chỉ 270 triệu, ODO ' + CAR.odometerLabel + ' thật 100%. Bảo hành 12 tháng, sang tên trong ngày. Liên hệ ngay: ' + CONTACT.phoneDisplay,
   keywords: 'hyundai grand i10 2020, xe cũ giá rẻ, oto cũ tphcm, xe hyundai cũ, grand i10 cũ, mua bán xe cũ, xe hơi cũ giá rẻ',
   authors: [{ name: 'Hyundai Grand i10 Sales' }],
   creator: 'Hyundai Grand i10 Sales',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     locale: 'vi_VN',
     url: '/',
     title: 'Bán Hyundai Grand i10 2020 Chỉ 270 Triệu - Rẻ Nhất TP.HCM',
-    description: 'Hyundai Grand i10 2020 màu vàng cát chỉ 270 triệu, ODO 60.000 km thật 100%. Bảo hành 12 tháng, sang tên trong ngày.',
+    description: 'Hyundai Grand i10 2020 màu vàng cát chỉ 270 triệu, ODO ' + CAR.odometerLabel + ' thật 100%. Bảo hành 12 tháng, sang tên trong ngày.',
     siteName: 'Hyundai Grand i10 Sales',
     images: [
       {
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Bán Hyundai Grand i10 2020 Chỉ 270 Triệu - Rẻ Nhất TP.HCM',
-    description: 'Hyundai Grand i10 2020 màu vàng cát chỉ 270 triệu, ODO 60.000 km thật 100%. Bảo hành 12 tháng, sang tên trong ngày.',
+    description: 'Hyundai Grand i10 2020 màu vàng cát chỉ 270 triệu, ODO ' + CAR.odometerLabel + ' thật 100%. Bảo hành 12 tháng, sang tên trong ngày.',
     images: ['/car/og.jpg'],
   },
   category: 'Automotive',
