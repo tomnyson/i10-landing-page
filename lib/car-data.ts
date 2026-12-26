@@ -21,8 +21,8 @@ export const CAR = {
   priceLabel: "270 triệu",
   oldPriceLabel: "320 triệu",
   depositLabel: "10 triệu",
-  odometerKm: 60_000,
-  odometerLabel: "60.000 km",
+  odometerKm: 80_000,
+  odometerLabel: "80.000 km",
 } as const
 
 export const SITE_URL = "https://hyundai-i10-sales.vercel.app"
@@ -67,7 +67,7 @@ export const CAR_PHOTOS: readonly CarPhoto[] = [
   {
     id: "volang",
     title: "Vô lăng & ODO",
-    description: "Đồng hồ chụp thực tế, khoảng 60.000 km",
+    description: "Ảnh chụp khi xe chạy khoảng 60.000 km",
     width: 1050,
     height: 1400,
   },
