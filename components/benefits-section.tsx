@@ -1,65 +1,60 @@
-import { Card, CardContent } from "@/components/ui/card"
-import { CheckCircle, Shield, Fuel, FileText, Calendar, Star } from "lucide-react"
+import { Calendar, FileText, Fuel, Gauge, Palette, Shield } from "lucide-react"
+import { SectionHeading } from "@/components/section-heading"
+import { CAR } from "@/lib/car-data"
 
-const benefits = [
+const BENEFITS = [
   {
-    icon: Calendar,
-    title: "Xe Đời 2020 - Còn Mới 95%",
-    description: "4 năm tuổi, trang bị đầy đủ, nội thất nguyên zin chưa thay đổi gì.",
-  },
-  {
-    icon: CheckCircle,
-    title: "ODO Thật 60.000km - Có Hóa Đơn",
-    description: "Đi trung bình 15.000km/năm, bảo dưỡng đúng hãng, máy móc êm ru.",
-  },
-  {
-    icon: Star,
-    title: "Màu Vàng Cát - Ít Xe Có",
-    description: "Màu hiếm, không bám bẩn, dễ bán lại sau này với giá cao.",
+    icon: Gauge,
+    title: `ODO thật ${CAR.odometerLabel}`,
+    description: "Có hóa đơn và sổ bảo dưỡng chính hãng để đối chiếu.",
   },
   {
     icon: Shield,
-    title: "Cam Kết Hoàn Tiền 100%",
-    description: "Nếu phát hiện đâm đụng, ngập nước, ODO chỉnh - trả tiền ngay!",
-  },
-  {
-    icon: Fuel,
-    title: "Tiết Kiệm 3.8L/100km",
-    description: "Chỉ tốn 300k tiền xăng/tháng, phù hợp đi làm và đưa đón con.",
+    title: "Cam kết hoàn tiền 100%",
+    description: "Phát hiện đâm đụng, ngập nước hoặc chỉnh ODO thì hoàn tiền ngay.",
   },
   {
     icon: FileText,
-    title: "Sang Tên Trong Ngày",
-    description: "Giấy tờ gốc đầy đủ, không vay ngân hàng, không vi phạt.",
+    title: "Sang tên trong ngày",
+    description: "Giấy tờ gốc đầy đủ, không vay ngân hàng, không phạt nguội.",
   },
-]
+  {
+    icon: Calendar,
+    title: "Đời 2020, còn mới 95%",
+    description: "Trang bị đầy đủ, nội thất giữ gìn kỹ.",
+  },
+  {
+    icon: Fuel,
+    title: "Tiết kiệm 3.8L/100km",
+    description: "Tiền xăng khoảng 300k mỗi tháng nếu đi lại hằng ngày.",
+  },
+  {
+    icon: Palette,
+    title: "Màu vàng cát ít gặp",
+    description: "Ít lộ bụi bẩn và dễ nhận ra trên đường.",
+  },
+] as const
 
 export function BenefitsSection() {
   return (
-    <section className="py-16 bg-background">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">Tại Sao 1,200+ Khách Hàng Tin Tưởng?</h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            6 lý do thuyết phục để bạn an tâm mua xe không lo rủi ro
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {benefits.map((benefit, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow duration-300 border-border bg-card">
-              <CardContent className="p-6">
-                <div className="flex items-start space-x-4">
-                  <div className="bg-primary/10 p-3 rounded-lg">
-                    <benefit.icon className="h-6 w-6 text-primary" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="font-semibold text-lg mb-2 text-card-foreground">{benefit.title}</h3>
-                    <p className="text-muted-foreground leading-relaxed">{benefit.description}</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+    <section id="benefits" className="section">
+      <div className="wrap">
+        <SectionHeading
+          eyebrow="Ưu điểm"
+          title="Vì sao nên chọn chiếc xe này"
+          lead="Những điều bạn có thể tự kiểm tra khi đến xem xe."
+        />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {BENEFITS.map(benefit => (
+            <div key={benefit.title} className="panel p-6 sm:p-7">
+              <span className="icon-tile">
+                <benefit.icon className="size-5" />
+              </span>
+              <h3 className="mt-5 text-lg font-bold">{benefit.title}</h3>
+              <p className="mt-2 text-[0.95rem] leading-relaxed text-muted-foreground">
+                {benefit.description}
+              </p>
+            </div>
           ))}
         </div>
       </div>

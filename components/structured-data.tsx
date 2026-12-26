@@ -1,3 +1,5 @@
+import { CAR, CONTACT, FAQS, SITE_URL } from "@/lib/car-data"
+
 export function StructuredData() {
   const carListingSchema = {
     "@context": "https://schema.org",
@@ -12,36 +14,32 @@ export function StructuredData() {
     "color": "Vàng cát",
     "mileageFromOdometer": {
       "@type": "QuantitativeValue",
-      "value": 28000,
+      "value": CAR.odometerKm,
       "unitCode": "KMT"
     },
     "vehicleCondition": "UsedVehicleCondition",
     "offers": {
       "@type": "Offer",
-      "price": 270000000,
+      "price": CAR.priceVnd,
       "priceCurrency": "VND",
       "availability": "InStock",
       "seller": {
         "@type": "AutoDealer",
         "name": "Hyundai Grand i10 Sales",
-        "telephone": "0349728472",
+        "telephone": CONTACT.phone,
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "11 Lương Thế Vinh",
+          "streetAddress": CONTACT.street,
           "addressLocality": "Buôn Ma Thuột",
           "addressRegion": "Đắk Lắk",
           "addressCountry": "VN"
         }
-      },
-      "validFrom": "2024-01-01",
-      "validThrough": "2024-12-31"
+      }
     },
-    "image": [
-      "/2020-hyundai-grand-i10-sand-yellow-front.png",
-      "/2020-hyundai-grand-i10-sand-yellow-side.png",
-      "/2020-hyundai-grand-i10-sand-yellow-rear-view.png"
-    ],
-    "description": "Hyundai Grand i10 2020 màu vàng cát, ODO 28.000km thật 100%, bảo hành 12 tháng, giá chỉ 270 triệu - rẻ nhất thị trường."
+    "image": ["phiatruoc", "hongxe", "phiasau"].map(
+      id => `${SITE_URL}/car/${id}-lg.webp`
+    ),
+    "description": "Hyundai Grand i10 2020 màu vàng cát, ODO 60.000 km thật 100%, bảo hành 12 tháng, giá chỉ 270 triệu - rẻ nhất thị trường."
   }
 
   const businessSchema = {
@@ -50,13 +48,13 @@ export function StructuredData() {
     "name": "Hyundai Grand i10 Sales",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "11 Lương Thế Vinh",
+      "streetAddress": CONTACT.street,
       "addressLocality": "Buôn Ma Thuột",
       "addressRegion": "Đắk Lắk",
       "postalCode": "630000",
       "addressCountry": "VN"
     },
-    "telephone": "0349728472",
+    "telephone": CONTACT.phone,
     "url": "https://hyundai-i10-sales.vercel.app",
     "openingHoursSpecification": [
       {
@@ -71,7 +69,7 @@ export function StructuredData() {
           "Sunday"
         ],
         "opens": "08:00",
-        "closes": "20:00"
+        "closes": "18:00"
       }
     ],
     "priceRange": "200,000,000 - 500,000,000 VND",
@@ -100,32 +98,11 @@ export function StructuredData() {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Xe này có còn bảo hành không?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Xe vẫn còn bảo hành chính hãng Hyundai đến tháng 3/2025. Ngoài ra chúng tôi cam kết bảo hành thêm 12 tháng cho máy móc và 6 tháng cho nội thất."
-        }
-      },
-      {
-        "@type": "Question", 
-        "name": "Tại sao giá rẻ hơn thị trường?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Chúng tôi là đại lý trực tiếp, không qua trung gian nên tiết kiệm được chi phí. Xe được chủ cũ bảo dưỡng định kỳ tại hãng, tình trạng xuất sắc nên định giá hợp lý."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Số km trên đồng hồ có chính xác không?",
-        "acceptedAnswer": {
-          "@type": "Answer", 
-          "text": "ODO hiển thị 28,000km là số thật 100%. Xe có sổ bảo dưỡng đầy đủ tại đại lý chính hãng, có thể kiểm tra lịch sử bảo dưỡng."
-        }
-      }
-    ]
+    "mainEntity": FAQS.map(({ question, answer }) => ({
+      "@type": "Question",
+      "name": question,
+      "acceptedAnswer": { "@type": "Answer", "text": answer }
+    }))
   }
 
   return (

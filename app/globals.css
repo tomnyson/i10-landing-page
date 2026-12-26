@@ -4,79 +4,48 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Updated color scheme to match golden brown car tones */
-  --background: oklch(0.98 0.01 60); /* Warm cream background */
-  --foreground: oklch(0.25 0.02 30); /* Dark brown for text */
-  --card: oklch(0.96 0.02 50); /* Light golden cream for cards */
-  --card-foreground: oklch(0.25 0.02 30); /* Dark brown text on cards */
-  --popover: oklch(0.98 0.01 60); /* Warm cream popover background */
-  --popover-foreground: oklch(0.25 0.02 30); /* Dark brown popover text */
-  --primary: oklch(0.45 0.12 45); /* Rich golden brown (#8B4513) */
-  --primary-foreground: oklch(0.98 0.01 60); /* Light cream text on primary */
-  --secondary: oklch(0.65 0.08 55); /* Lighter golden accent (#D2B48C) */
-  --secondary-foreground: oklch(0.25 0.02 30); /* Dark text on secondary */
-  --muted: oklch(0.94 0.02 50); /* Light golden muted background */
-  --muted-foreground: oklch(0.55 0.02 35); /* Medium brown muted text */
-  --accent: oklch(0.55 0.1 40); /* Warm amber accent (#CD853F) */
-  --accent-foreground: oklch(0.98 0.01 60); /* Light text on accent */
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.88 0.02 50); /* Golden border */
-  --input: oklch(0.96 0.01 55); /* Light golden input background */
-  --ring: oklch(0.45 0.12 45 / 0.5); /* Primary color with opacity for focus */
-  --chart-1: oklch(0.45 0.12 45);
-  --chart-2: oklch(0.65 0.08 55);
-  --chart-3: oklch(0.55 0.1 40);
-  --chart-4: oklch(0.35 0.08 25);
-  --chart-5: oklch(0.75 0.06 65);
-  --radius: 0.5rem;
-  --sidebar: oklch(0.96 0.02 50);
-  --sidebar-foreground: oklch(0.25 0.02 30);
-  --sidebar-primary: oklch(0.45 0.12 45);
-  --sidebar-primary-foreground: oklch(0.98 0.01 60);
-  --sidebar-accent: oklch(0.65 0.08 55);
-  --sidebar-accent-foreground: oklch(0.25 0.02 30);
-  --sidebar-border: oklch(0.88 0.02 50);
-  --sidebar-ring: oklch(0.45 0.12 45 / 0.5);
-}
-
-.dark {
-  /* Updated dark mode colors to complement golden brown theme */
-  --background: oklch(0.12 0.02 30);
-  --foreground: oklch(0.95 0.01 55);
-  --card: oklch(0.15 0.02 35);
-  --card-foreground: oklch(0.95 0.01 55);
-  --popover: oklch(0.12 0.02 30);
-  --popover-foreground: oklch(0.95 0.01 55);
-  --primary: oklch(0.55 0.1 50);
-  --primary-foreground: oklch(0.12 0.02 30);
-  --secondary: oklch(0.25 0.02 40);
-  --secondary-foreground: oklch(0.95 0.01 55);
-  --muted: oklch(0.25 0.02 40);
-  --muted-foreground: oklch(0.7 0.02 45);
-  --accent: oklch(0.65 0.08 45);
-  --accent-foreground: oklch(0.12 0.02 30);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.25 0.02 40);
-  --input: oklch(0.25 0.02 40);
-  --ring: oklch(0.439 0 0);
-  --chart-1: oklch(0.55 0.1 50);
-  --chart-2: oklch(0.65 0.08 45);
-  --chart-3: oklch(0.75 0.06 55);
-  --chart-4: oklch(0.45 0.08 35);
-  --chart-5: oklch(0.85 0.04 65);
-  --sidebar: oklch(0.18 0.02 35);
-  --sidebar-foreground: oklch(0.95 0.01 55);
-  --sidebar-primary: oklch(0.55 0.1 50);
-  --sidebar-primary-foreground: oklch(0.95 0.01 55);
-  --sidebar-accent: oklch(0.25 0.02 40);
-  --sidebar-accent-foreground: oklch(0.95 0.01 55);
-  --sidebar-border: oklch(0.25 0.02 40);
-  --sidebar-ring: oklch(0.439 0 0);
+  --background: #060a16;
+  --foreground: #f2f4f8;
+  --card: #0d1325;
+  --card-foreground: #f2f4f8;
+  --popover: #0f1629;
+  --popover-foreground: #f2f4f8;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --primary-hover: #1d4ed8;
+  --bright: #6ea8ff;
+  --secondary: #13203c;
+  --secondary-foreground: #f2f4f8;
+  --muted: #121a2e;
+  --muted-foreground: #a3abbd;
+  --accent: #16213b;
+  --accent-foreground: #f2f4f8;
+  --destructive: #ff7a85;
+  --destructive-foreground: #ffffff;
+  --border: rgb(255 255 255 / 0.08);
+  --input: rgb(255 255 255 / 0.16);
+  --ring: #6ea8ff;
+  --chart-1: #2563eb;
+  --chart-2: #6ea8ff;
+  --chart-3: #ffc83d;
+  --chart-4: #4ade80;
+  --chart-5: #847aff;
+  --radius: 0.875rem;
+  --sidebar: #080d1c;
+  --sidebar-foreground: #f2f4f8;
+  --sidebar-primary: #2563eb;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #13203c;
+  --sidebar-accent-foreground: #f2f4f8;
+  --sidebar-border: rgb(255 255 255 / 0.08);
+  --sidebar-ring: #6ea8ff;
+  --bar-height: 68px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
+  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+  --color-bright: var(--bright);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -104,7 +73,7 @@
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 6px);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -119,7 +88,298 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--bar-height);
+    color-scheme: dark;
+  }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: min(1200px, 100% - 2 * clamp(16px, 1rem + 2.4vw, 56px));
+    margin-inline: auto;
+  }
+
+  .section {
+    padding-block: clamp(4rem, 9vw, 7rem);
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--bright);
+  }
+
+  .panel {
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    background: var(--card);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 18px 40px -24px rgb(0 0 0 / 0.9);
+  }
+
+  .icon-tile {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.875rem;
+    background: rgb(47 134 255 / 0.12);
+    color: var(--bright);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.7rem 1.6rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 160ms, border-color 160ms;
+  }
+  .btn:focus-visible,
+  .icon-btn:focus-visible {
+    outline: 2px solid var(--bright);
+    outline-offset: 3px;
+  }
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    box-shadow: 0 10px 30px -12px rgb(37 99 235 / 0.7);
+  }
+  .btn-primary:hover {
+    background: var(--primary-hover);
+  }
+  .btn-ghost {
+    border-color: rgb(255 255 255 / 0.16);
+    background: rgb(255 255 255 / 0.07);
+  }
+  .btn-ghost:hover {
+    border-color: var(--bright);
+  }
+
+  .icon-btn {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.07);
+    cursor: pointer;
+  }
+  .icon-btn:hover {
+    border-color: var(--bright);
+  }
+
+  /* Hero: blurred photo, star layers, then content */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding-top: calc(var(--bar-height) + clamp(16px, 4vh, 44px));
+    padding-bottom: clamp(2.5rem, 6vh, 4rem);
+    text-align: center;
+  }
+  .hero__backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+  }
+  .hero__backdrop img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 45%;
+    opacity: 0.2;
+    filter: saturate(0.6) blur(4px);
+    mask-image: radial-gradient(100% 80% at 50% 45%, #000 25%, transparent 80%);
+  }
+  .hero__backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(54% 34% at 50% 24%, rgb(37 99 235 / 0.24), transparent 72%),
+      radial-gradient(70% 30% at 50% 74%, rgb(37 99 235 / 0.2), transparent 74%);
+  }
+
+  .stars {
+    position: absolute;
+    inset: 0 calc(-1 * var(--tile)) 0 0;
+    z-index: -1;
+    pointer-events: none;
+    background-size: var(--tile) var(--tile);
+    animation: star-drift var(--drift) linear infinite;
+  }
+  .stars--far {
+    --tile: 210px;
+    --drift: 90s;
+    background-image:
+      radial-gradient(circle at 8% 14%, #ffffff80 0 0.7px, transparent 1.4px),
+      radial-gradient(circle at 52% 41%, #ffffff66 0 0.6px, transparent 1.2px),
+      radial-gradient(circle at 74% 78%, #ffffff66 0 0.6px, transparent 1.2px),
+      radial-gradient(circle at 27% 85%, #ffffff5c 0 0.6px, transparent 1.2px);
+  }
+  .stars--near {
+    --tile: 370px;
+    --drift: 55s;
+    background-image:
+      radial-gradient(circle at 12% 64%, #ffffffd0 0 1px, transparent 2px),
+      radial-gradient(circle at 63% 22%, #6ea8ffcc 0 1.1px, transparent 2.4px),
+      radial-gradient(circle at 88% 82%, #ffffffb0 0 0.9px, transparent 1.8px);
+  }
+
+  /* 3D photo fan. Entrance, pose and hover use separate elements so transforms never collide. */
+  .fan {
+    --fan-w: 138px;
+    margin-top: clamp(24px, 5vh, 48px);
+  }
+  .fan__stage {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 12px clamp(16px, 1rem + 2.4vw, 56px) 24px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .fan__item {
+    flex: 0 0 auto;
+    scroll-snap-align: center;
+    animation: fan-deal 700ms var(--ease-out-expo) backwards;
+    animation-delay: calc(var(--i) * 70ms);
+  }
+  /* The button is the fixed hit area; only the face moves, so hover never flickers. */
+  .fan__card {
+    display: block;
+    border-radius: 14px;
+    cursor: zoom-in;
+  }
+  .fan__face {
+    position: relative;
+    display: block;
+    width: var(--fan-w);
+    aspect-ratio: 3 / 4.4;
+    overflow: hidden;
+    border: 1px solid rgb(110 168 255 / 0.32);
+    border-radius: 14px;
+    background: var(--card);
+    box-shadow: 0 24px 38px -24px #000, 0 0 26px -10px rgb(37 99 235 / 0.6);
+    transition: transform 320ms var(--ease-out-expo), border-color 160ms, box-shadow 160ms;
+  }
+  .fan__face img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .fan__face::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 52%, rgb(6 10 22 / 0.9) 92%);
+  }
+  .fan__label {
+    position: absolute;
+    inset: auto 8px 14px;
+    z-index: 1;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  .fan__card:hover .fan__face,
+  .fan__card:focus-visible .fan__face {
+    border-color: var(--bright);
+    box-shadow: 0 26px 40px -22px #000, 0 0 34px -6px rgb(37 99 235 / 0.85);
+  }
+  .fan__card:focus-visible {
+    outline: 2px solid var(--bright);
+    outline-offset: 4px;
+  }
+
+  @media (min-width: 768px) {
+    .fan {
+      --fan-w: clamp(96px, min(12.5vw, 24vh), 186px);
+      perspective: 1100px;
+      padding-bottom: 64px;
+    }
+    .fan__stage {
+      justify-content: center;
+      gap: 10px;
+      overflow: visible;
+      padding-block: 12px 0;
+      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 400ms var(--ease-out-expo);
+    }
+    .fan__stage,
+    .fan__item,
+    .fan__pose,
+    .fan__card {
+      transform-style: preserve-3d;
+    }
+    /* Posed cards sit behind the stage plane, which would otherwise swallow clicks. */
+    .fan__stage,
+    .fan__item {
+      pointer-events: none;
+    }
+    .fan__card {
+      pointer-events: auto;
+    }
+    .fan__pose {
+      transform:
+        translateY(calc(var(--abs) * var(--abs) * 9px))
+        translateZ(calc(var(--abs) * -22px))
+        rotateY(calc(var(--o) * -8deg))
+        rotateZ(calc(var(--o) * 6deg));
+    }
+    .fan__card:hover .fan__face,
+    .fan__card:focus-visible .fan__face {
+      transform: translateY(-14px) translateZ(56px);
+    }
+  }
+}
+
+@keyframes fan-deal {
+  from {
+    opacity: 0;
+    transform: translateY(90px) rotateX(-35deg);
+  }
+}
+
+@keyframes star-drift {
+  to {
+    transform: translateX(calc(-1 * var(--tile)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .stars,
+  .fan__item {
+    animation: none;
+  }
+  .fan__stage {
+    transform: none;
+    transition: none;
+  }
+  .fan__face,
+  .btn {
+    transition: none;
   }
 }
