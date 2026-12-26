@@ -1,84 +1,58 @@
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Phone, Calendar } from "lucide-react"
+import { Phone } from "lucide-react"
+import { PhotoFan } from "@/components/photo-fan"
+import { CAR, CONTACT } from "@/lib/car-data"
+
+const HERO_STATS = [
+  { value: "2020", label: "Năm sản xuất" },
+  { value: CAR.odometerLabel, label: "ODO thật" },
+  { value: "1.2 AT", label: "Số tự động" },
+] as const
 
 export function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-card to-background">
-      {/* Hero Image */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/z6289819807293_3b0e05aeac8e4ac4877e53cd735d2325.jpg-WY4Ru21IkTAKm05dklmFEuHlk9wxYE.jpeg"
-          alt="2020 Hyundai Grand i10 Vàng Nâu"
-          className="w-full h-full object-cover opacity-20"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/80 to-transparent"></div>
+    <section id="hero" className="hero">
+      <div className="hero__backdrop" aria-hidden="true">
+        <img src="/car/phiatruoc-lg.webp" alt="" />
       </div>
+      <div className="stars stars--far" aria-hidden="true" />
+      <div className="stars stars--near" aria-hidden="true" />
 
-      {/* Content */}
-      <div className="relative z-10 container mx-auto px-4 text-center max-w-4xl">
-        <Badge variant="secondary" className="mb-4 text-lg px-4 py-2">
-          ⭐ XE SIÊU LƯỚT - CHÍNH CHỦ BÁN
-        </Badge>
-
-        <h1 className="text-4xl md:text-6xl font-bold mb-6 text-foreground">
-          Hyundai Grand i10 2020
-          <span className="block text-primary">Chỉ 310 Triệu - Rẻ Nhất Thị Trường</span>
-        </h1>
-
-        <div className="mb-6">
-          <div className="flex items-center justify-center gap-4 mb-4">
-            <span className="text-2xl md:text-3xl text-muted-foreground line-through">320 triệu</span>
-            <span className="text-4xl md:text-5xl font-bold text-destructive">310 triệu</span>
-          </div>
-          <Badge variant="destructive" className="text-lg px-6 py-2 animate-pulse">
-            🔥 TIẾT KIỆM 10 TRIỆU - CÒN 3 NGÀY!
-          </Badge>
-        </div>
-
-        <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">
-          ✅ ODO thật 60.000km ✅ Bảo dưỡng đầy đủ ✅ Không đâm đụng, ngập nước
-          <br/>
-          <strong className="text-primary">Cam kết hoàn tiền 100% nếu phát hiện gian dối!</strong>
+      <div className="wrap">
+        <p className="text-sm font-medium text-muted-foreground">
+          Chính chủ bán tại Buôn Ma Thuột
         </p>
-
-        <div className="mb-8">
-          <div className="relative max-w-2xl mx-auto bg-card rounded-lg overflow-hidden shadow-lg">
-            <div className="aspect-video">
-              <iframe
-                className="w-full h-full"
-                src="https://www.youtube.com/embed/uVdiQXsY7xU"
-                title="Video Giới Thiệu Hyundai Grand i10 2020 Màu Vàng Nâu"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-              ></iframe>
-            </div>
-          </div>
-        </div>
-
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <Button size="lg" className="text-lg px-8 py-4 bg-primary hover:bg-primary/90">
-            <Phone className="mr-2 h-5 w-5" />
-            GỌI NGAY: 0349.728.472
-          </Button>
-
-          <Button
-            size="lg"
-            variant="outline"
-            className="text-lg px-8 py-4 border-primary text-primary hover:bg-primary hover:text-primary-foreground bg-transparent"
-          >
-            <Calendar className="mr-2 h-5 w-5" />
-            XEM XE MIỄN PHÍ TẠI NHÀ
-          </Button>
-        </div>
-
-        <div className="mt-8 flex justify-center">
-          <Badge variant="destructive" className="text-base px-6 py-2">
-            �️ BẢO HÀNH 12 THÁNG - HOÀN TIỀN 100% NẾU GIAN DỐI
-          </Badge>
+        <h1 className="mt-3 text-[2.5rem] font-bold leading-[1.1] tracking-tight text-balance sm:text-6xl">
+          Hyundai Grand <span className="whitespace-nowrap"><span className="text-bright">i10</span> 2020</span>
+        </h1>
+        <p className="mt-4 text-3xl font-bold sm:text-4xl">
+          {CAR.priceLabel}
+          <s className="ml-3 text-lg font-medium text-muted-foreground">{CAR.oldPriceLabel}</s>
+        </p>
+        <p className="mx-auto mt-4 max-w-[52ch] text-muted-foreground">
+          Bản 1.2 số tự động, màu vàng cát. Không đâm đụng, không ngập nước, bảo dưỡng
+          chính hãng, sang tên trong ngày.
+        </p>
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
+          <a href={CONTACT.telHref} className="btn btn-primary">
+            <Phone className="size-4" />
+            Gọi {CONTACT.phoneDisplay}
+          </a>
+          <a href="#contact" className="btn btn-ghost">
+            Đặt lịch xem xe
+          </a>
         </div>
       </div>
+
+      <PhotoFan />
+
+      <dl className="wrap mt-6 flex justify-center divide-x divide-white/15">
+        {HERO_STATS.map(stat => (
+          <div key={stat.label} className="flex flex-col-reverse justify-end px-4 sm:px-9">
+            <dt className="mt-1 text-xs text-muted-foreground sm:text-sm">{stat.label}</dt>
+            <dd className="whitespace-nowrap text-xl font-bold sm:text-3xl">{stat.value}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   )
 }

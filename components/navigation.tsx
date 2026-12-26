@@ -1,163 +1,121 @@
 "use client"
 
-import { useState } from "react"
-import { Menu, X, Phone } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { useEffect, useState } from "react"
+import { Menu, Phone, X } from "lucide-react"
+import { CONTACT } from "@/lib/car-data"
+import { cn } from "@/lib/utils"
+
+const NAV_ITEMS = [
+  { id: "hero", label: "Trang chủ" },
+  { id: "benefits", label: "Ưu điểm" },
+  { id: "gallery", label: "Hình ảnh" },
+  { id: "specs", label: "Thông số" },
+  { id: "social-proof", label: "Đánh giá" },
+  { id: "faq", label: "Hỏi đáp" },
+  { id: "location", label: "Địa chỉ" },
+] as const
+
+function useActiveSection(): string {
+  const [active, setActive] = useState<string>(NAV_ITEMS[0].id)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      entries => {
+        const visible = entries.find(entry => entry.isIntersecting)
+        if (visible) setActive(visible.target.id)
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    )
+    NAV_ITEMS.forEach(({ id }) => {
+      const section = document.getElementById(id)
+      if (section) observer.observe(section)
+    })
+    return () => observer.disconnect()
+  }, [])
+
+  return active
+}
+
+export function BrandMark() {
+  return (
+    <span className="block text-left leading-none">
+      <span className="block text-lg font-bold tracking-tight">
+        Grand <span className="text-bright">i10</span>
+      </span>
+      <span className="mt-1 block text-[0.65rem] font-medium text-muted-foreground">
+        Hyundai, đời 2020
+      </span>
+    </span>
+  )
+}
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
+  const active = useActiveSection()
 
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId)
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" })
-    }
-    setIsOpen(false)
-  }
+  const linkClass = (id: string) =>
+    cn(
+      "rounded-full border border-transparent px-3.5 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground",
+      active === id && "border-white/15 bg-white/[0.07] text-foreground"
+    )
 
   return (
-    <nav className="fixed top-0 left-0 right-0 bg-background/95 backdrop-blur-sm border-b border-border z-50">
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-sm">H</span>
-            </div>
-            <span className="font-semibold text-lg">Hyundai Grand i10</span>
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-white/5 bg-background/80 backdrop-blur-md">
+      <nav aria-label="Điều hướng chính" className="wrap">
+        <div className="flex h-[var(--bar-height)] items-center justify-between">
+          <a href="#hero" aria-label="Về đầu trang">
+            <BrandMark />
+          </a>
+
+          <div className="hidden items-center gap-1 lg:flex">
+            {NAV_ITEMS.map(item => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className={linkClass(item.id)}
+                aria-current={active === item.id ? "true" : undefined}
+              >
+                {item.label}
+              </a>
+            ))}
           </div>
 
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-8">
-            <button
-              onClick={() => scrollToSection("hero")}
-              className="text-foreground hover:text-primary transition-colors"
-            >
-              Trang chủ
-            </button>
-            <button
-              onClick={() => scrollToSection("benefits")}
-              className="text-foreground hover:text-primary transition-colors"
-            >
-              Ưu điểm
-            </button>
-            <button
-              onClick={() => scrollToSection("gallery")}
-              className="text-foreground hover:text-primary transition-colors"
-            >
-              Hình ảnh
-            </button>
-            <button
-              onClick={() => scrollToSection("specs")}
-              className="text-foreground hover:text-primary transition-colors"
-            >
-              Thông số
-            </button>
-            <button
-              onClick={() => scrollToSection("social-proof")}
-              className="text-foreground hover:text-primary transition-colors"
-            >
-              Đánh giá
-            </button>
-            <button
-              onClick={() => scrollToSection("faq")}
-              className="text-foreground hover:text-primary transition-colors"
-            >
-              FAQ
-            </button>
-            <button
-              onClick={() => scrollToSection("location")}
-              className="text-foreground hover:text-primary transition-colors"
-            >
-              Địa chỉ
-            </button>
-            <button
-              onClick={() => scrollToSection("contact")}
-              className="text-foreground hover:text-primary transition-colors"
-            >
-              Liên hệ
-            </button>
+          <a href={CONTACT.telHref} className="btn btn-primary hidden !min-h-10 !px-5 !py-2 text-sm lg:inline-flex">
+            <Phone className="size-4" />
+            Gọi ngay
+          </a>
 
-            {/* Call Button */}
-            <Button
-              onClick={() => window.open("tel:0349728472")}
-              className="bg-primary hover:bg-primary/90 text-primary-foreground"
-            >
-              <Phone className="w-4 h-4 mr-2" />
-              Gọi ngay
-            </Button>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button onClick={() => setIsOpen(!isOpen)} className="md:hidden p-2">
-            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          <button
+            type="button"
+            onClick={() => setIsOpen(open => !open)}
+            className="icon-btn lg:!hidden"
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+            aria-label={isOpen ? "Đóng menu" : "Mở menu"}
+          >
+            {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
         </div>
 
-        {/* Mobile Menu */}
         {isOpen && (
-          <div className="md:hidden py-4 border-t border-border">
-            <div className="flex flex-col space-y-4">
-              <button
-                onClick={() => scrollToSection("hero")}
-                className="text-left text-foreground hover:text-primary transition-colors py-2"
+          <div id="mobile-menu" className="flex flex-col gap-1 pb-5 lg:hidden">
+            {NAV_ITEMS.map(item => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={() => setIsOpen(false)}
+                className={cn(linkClass(item.id), "py-3")}
               >
-                Trang chủ
-              </button>
-              <button
-                onClick={() => scrollToSection("benefits")}
-                className="text-left text-foreground hover:text-primary transition-colors py-2"
-              >
-                Ưu điểm
-              </button>
-              <button
-                onClick={() => scrollToSection("gallery")}
-                className="text-left text-foreground hover:text-primary transition-colors py-2"
-              >
-                Hình ảnh
-              </button>
-              <button
-                onClick={() => scrollToSection("specs")}
-                className="text-left text-foreground hover:text-primary transition-colors py-2"
-              >
-                Thông số
-              </button>
-              <button
-                onClick={() => scrollToSection("social-proof")}
-                className="text-left text-foreground hover:text-primary transition-colors py-2"
-              >
-                Đánh giá
-              </button>
-              <button
-                onClick={() => scrollToSection("faq")}
-                className="text-left text-foreground hover:text-primary transition-colors py-2"
-              >
-                FAQ
-              </button>
-              <button
-                onClick={() => scrollToSection("location")}
-                className="text-left text-foreground hover:text-primary transition-colors py-2"
-              >
-                Địa chỉ
-              </button>
-              <button
-                onClick={() => scrollToSection("contact")}
-                className="text-left text-foreground hover:text-primary transition-colors py-2"
-              >
-                Liên hệ
-              </button>
-
-              <Button
-                onClick={() => window.open("tel:0349728472")}
-                className="bg-primary hover:bg-primary/90 text-primary-foreground w-full mt-4"
-              >
-                <Phone className="w-4 h-4 mr-2" />
-                Gọi ngay: 0349.728.472
-              </Button>
-            </div>
+                {item.label}
+              </a>
+            ))}
+            <a href={CONTACT.telHref} className="btn btn-primary mt-2">
+              <Phone className="size-4" />
+              Gọi {CONTACT.phoneDisplay}
+            </a>
           </div>
         )}
-      </div>
-    </nav>
+      </nav>
+    </header>
   )
 }
